@@ -2593,7 +2593,7 @@ export default function App() {
               <span className="block text-base font-bold tracking-[0.12em] uppercase text-[#082447] leading-none">
                 SpiceCraft
               </span>
-              <span className="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0B58A8] mt-1">
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0B58A8] mt-1">
                 The Culinary Compendium
               </span>
             </div>

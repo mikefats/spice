@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+--font-sans: "Lexend", ui-sans-serif, system-ui, sans-serif;
+--font-serif: "Scope One", Georgia, Cambria, "Times New Roman", serif;
+--font-display: "Scope One", Georgia, serif;
+}
+
 .base-wash {
   position: absolute;
   inset: 0;
