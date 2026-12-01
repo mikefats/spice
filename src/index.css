@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+.base-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+  transform: rotate(var(--wash-turn, -8deg)) scale(var(--wash-width, 1), var(--wash-height, 0.96));
+}
+
+.base-choice:nth-child(2) { --wash-turn: 66deg; --wash-width: 0.94; --wash-height: 1; }
+.base-choice:nth-child(3) { --wash-turn: 144deg; --wash-width: 0.97; --wash-height: 1.03; }
+.base-choice:nth-child(4) { --wash-turn: 215deg; --wash-width: 1.03; --wash-height: 0.94; }
+.base-choice:nth-child(5) { --wash-turn: 292deg; --wash-width: 0.96; --wash-height: 1; }
+
+.base-choice:is(:hover, [aria-pressed="true"]) .base-wash {
+  opacity: 1;
+}
+
+.base-wash-outline {
+  opacity: 0;
+}
+
+.base-choice[aria-pressed="true"] .base-wash-outline {
+  opacity: 0.85;
+}
+
+.spice-wash {
+  --wash-light: color-mix(in oklab, var(--spice-family-bg), white 45%);
+  --wash-mid: var(--spice-family-bg);
+  --wash-edge: var(--spice-family-edge);
+  --wash-layer: var(--spice-family-edge);
+  --wash-shadow: color-mix(in oklab, var(--spice-family-edge), #51483f 20%);
+}
+
+.spice-wash .base-wash {
+  opacity: 1;
+}
+
+.ingredient-info-hint {
+  opacity: 0;
+}
+
+.ingredient-info:is(:hover, :focus-visible) .ingredient-info-hint {
+  opacity: 1;
+}
+
+.ingredient-info:is(:hover, :focus-visible) .ingredient-info-name {
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
+.ingredient-info:is(:hover, :focus-visible) .ingredient-info-name.line-through {
+  text-decoration-line: underline line-through;
+}
+
+@media (hover: none) {
+  .ingredient-info-hint {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .base-wash {
+    transition: opacity 150ms ease-out;
+  }
+}
